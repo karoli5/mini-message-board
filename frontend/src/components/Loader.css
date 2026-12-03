@@ -1,0 +1,29 @@
+.loader {
+  margin-block: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loader__icon {
+  width: 48px;
+  height: 48px;
+  animation: spin 1s linear infinite;
+  color: var(--color-icon);
+}
+
+.loader__text {
+  color: var(--color-text);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}

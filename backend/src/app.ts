@@ -1,7 +1,8 @@
 import express from "express";
-import cors from "cors";
 
 import { router } from "#/routes/messages.ts";
+
+import { cors } from "#/middleware/cors.ts";
 import { errorHandler } from "#/middleware/error-handler.ts";
 
 const app = express();
@@ -12,13 +13,9 @@ app.set("trust proxy", 1);
 
 app.use(express.json());
 
-app.use("/api", cors({ origin: process.env.CORS_ORIGIN ?? false }));
+app.use("/api", cors);
 
 app.use("/api/messages", router);
-
-app.use("/api", (req, res) => {
-  res.status(404).json({ error: "Not Found" });
-});
 
 app.use(errorHandler);
 

@@ -6,6 +6,8 @@ import type { Theme } from "@/types/theme";
 import { createMessage, fetchMessages } from "@/api/messages";
 import { storage } from "@/api/local-storage";
 
+import Loader from "@/components/Loader";
+
 import { formatTime } from "@/utils/formatters";
 
 import "./App.css";
@@ -16,15 +18,19 @@ export default function App() {
   const [theme, setTheme] = useState<Theme>(() => storage.getTheme() ?? "dark");
   const [username, setUsername] = useState<string>(() => storage.getUsername() ?? "Guest");
   const [text, setText] = useState<string>("");
+  const [loading, setLoading] = useState<boolean>(true);
+  const [slow, setSlow] = useState<boolean>(false);
   const [sending, setSending] = useState<boolean>(false);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const groups = useMemo(() => groupMessages(messages), [messages]);
 
-  const disabled = !username.trim() || !text.trim() || sending;
+  const disabled = !username.trim() || !text.trim() || loading || sending;
 
   useEffect(() => {
+    const timer = setTimeout(() => setSlow(true), 5000);
+
     (async () => {
       try {
         const messages = await fetchMessages();
@@ -32,6 +38,9 @@ export default function App() {
         setMessages(messages);
       } catch (error) {
         console.error(error);
+      } finally {
+        setLoading(false);
+        clearTimeout(timer);
       }
     })();
   }, []);
@@ -114,6 +123,10 @@ export default function App() {
       </header>
 
       <div className="messages">
+        {loading && (
+          <Loader text={slow ? "Waking up the server, this can take up to a minute..." : "Loading messages..."} />
+        )}
+
         {groups.map(group => (
           <div key={group.id} className="message">
             <div className="message__header">
