@@ -1,9 +1,11 @@
 import type { Message } from "@/types/message";
 
-const url = "/api/messages";
+// const url = "/api/messages";
+const url = "https://mini-message-board-ncqr.onrender.com";
 
 export async function fetchMessages(): Promise<Message[]> {
-  const response = await fetch(url);
+  // const response = await fetch(url);
+  const response = await fetch(`${url}/api/messages`);
 
   if (!response.ok) {
     throw new Error(`Messages request failed with the status code ${response.status}`);

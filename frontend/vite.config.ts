@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  base: "/",
+  base: "/mini-message-board/",
 
   build: {
     assetsInlineLimit: 0
